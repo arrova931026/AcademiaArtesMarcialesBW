@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Black Warriors – Artes Marciales Mixtas. Academia de alto rendimiento en boxeo, jiu jitsu, muay thai, tae kwon do y kick boxing. Entrenamiento para todas las edades desde 6 años." />
+  <title>Black Warriors – Artes Marciales Mixtas</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="imgsD/favicon.png" />
+  <link rel="apple-touch-icon" href="imgsD/favicon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       TOKENS & RESET
+    ============================================================ */
+    :root {
+      --black:       #111111;
+      --anthracite:  #1e1e1e;
+      --anthracite2: #2a2a2a;
+      --anthracite3: #3a3a3a;
+      --crimson:     #c41230;
+      --crimson-dark:#8b0000;
+      --crimson-light:#e8294a;
+      --white:       #f5f5f5;
+      --metal:       #c8c8c8;
+      --metal-dark:  #909090;
+      --sage:        #6b8f71;
+      --sage-light:  #87a87e;
+      --teal:        #1b6b78;
+      --teal-light:  #2a8898;
+      --gold:        #c9922a;
+      --gold-light:  #e8b84b;
+      --gold-dark:   #9a6d10;
+      --radius:      10px;
+      --shadow:      0 8px 32px rgba(0,0,0,.55);
+      --transition:  .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin-inline: auto;
+    }
+
+    .section-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      letter-spacing: .06em;
+      line-height: 1.1;
+    }
+
+    .accent { color: var(--crimson); }
+    .accent-gold { color: var(--gold-light); }
+    .accent-teal { color: var(--teal-light); }
+
+    .tag {
+      display: inline-block;
+      padding: .25rem .8rem;
+      border-radius: 2rem;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      background: var(--crimson);
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .tag.gold  { background: var(--gold); color: var(--black); }
+    .tag.teal  { background: var(--teal); }
+    .tag.sage  { background: var(--sage); }
+
+    /* ============================================================
+       SCROLL-REVEAL ANIMATION
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.from-left  { transform: translateX(-50px); }
+    .reveal.from-right { transform: translateX(50px); }
+    .reveal.scale-in   { transform: scale(.92); }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* stagger children */
+    .stagger > * { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+    .stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:.05s; }
+    .stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:.15s; }
+    .stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay:.25s; }
+    .stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:.35s; }
+    .stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:.45s; }
+    .stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:.55s; }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: .9rem 0;
+      background: transparent;
+      transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+    }
+    #nav.scrolled {
+      background: rgba(17,17,17,.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,.6);
+      padding: .6rem 0;
+      backdrop-filter: blur(10px);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+    }
+    .nav-logo img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 2px solid var(--crimson);
+      transition: border-color var(--transition);
+    }
+    .nav-logo:hover img { border-color: var(--gold); }
+    .nav-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: .08em;
+      line-height: 1.1;
+    }
+    .nav-brand span { display: block; font-size: .65rem; font-family: 'Montserrat', sans-serif; font-weight: 600; letter-spacing: .2em; color: var(--gold-light); text-transform: uppercase; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--metal);
+      position: relative;
+      transition: color var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: var(--crimson);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: .4rem;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(10,10,10,.98);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      backdrop-filter: blur(12px);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: .1em;
+      color: var(--white);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--crimson); }
+    .mobile-menu .close-btn {
+      position: absolute;
+      top: 1.2rem; right: 1.5rem;
+      font-size: 2rem;
+      background: none;
+      border: none;
+      color: var(--metal);
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('imgsD/5.webp') center/cover no-repeat;
+      transform: scale(1.05);
+      animation: kenBurns 18s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      from { transform: scale(1.05) translate(0,0); }
+      to   { transform: scale(1.12) translate(-1%,-1%); }
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(10,10,10,.88) 0%,
+        rgba(139,0,0,.45) 50%,
+        rgba(10,10,10,.82) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 8rem 0 5rem;
+    }
+    .hero-eyebrow {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 10vw, 7.5rem);
+      letter-spacing: .04em;
+      line-height: .95;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--crimson);
+      display: block;
+    }
+    .hero-subtitle {
+      font-size: clamp(.9rem, 2vw, 1.1rem);
+      color: var(--metal);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .85rem 1.8rem;
+      border-radius: var(--radius);
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn-whatsapp {
+      background: #25d366;
+      color: #fff;
+      border-color: #25d366;
+      box-shadow: 0 4px 20px rgba(37,211,102,.35);
+    }
+    .btn-whatsapp:hover {
+      background: #20b358;
+      border-color: #20b358;
+      box-shadow: 0 6px 28px rgba(37,211,102,.55);
+      transform: translateY(-2px);
+    }
+    .btn-whatsapp svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,.3);
+    }
+    .btn-outline:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+      transform: translateY(-2px);
+    }
+
+    /* floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 1.8rem;
+      right: 1.8rem;
+      z-index: 990;
+      width: 58px; height: 58px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.5);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .wa-float:hover {
+      transform: scale(1.12);
+      box-shadow: 0 8px 30px rgba(37,211,102,.65);
+    }
+    .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+
+    /* ============================================================
+       DISCIPLINES BAR
+    ============================================================ */
+    #disciplines {
+      background: var(--crimson-dark);
+      padding: 1.1rem 0;
+      overflow: hidden;
+    }
+    .disc-track {
+      display: flex;
+      gap: 3rem;
+      width: max-content;
+      animation: ticker 22s linear infinite;
+    }
+    .disc-track:hover { animation-play-state: paused; }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .disc-item {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: rgba(255,255,255,.85);
+    }
+    .disc-item::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       SECTIONS — shared
+    ============================================================ */
+    section { padding: 6rem 0; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-header p {
+      max-width: 580px;
+      margin: 1rem auto 0;
+      color: var(--metal);
+      font-size: .95rem;
+    }
+    .divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      margin: 1rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* ============================================================
+       STUDENTS – mosaic
+    ============================================================ */
+    #students { background: var(--anthracite); }
+
+    .mosaic {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+    .mosaic-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+    .mosaic-item:first-child {
+      grid-column: 1 / 3;
+      grid-row: 1 / 2;
+    }
+    .mosaic-item img {
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .mosaic-item:hover img { transform: scale(1.05); }
+    .mosaic-item .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.75) 0%, transparent 55%);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.2rem;
+    }
+    .mosaic-item .overlay span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: .08em;
+      color: var(--gold-light);
+    }
+
+    .students-copy {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .stat-card {
+      background: var(--anthracite2);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+    }
+    .stat-card:hover { transform: translateY(-5px); border-color: rgba(196,18,48,.35); }
+    .stat-card .number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--crimson);
+      line-height: 1;
+    }
+    .stat-card .label { font-size: .82rem; color: var(--metal); margin-top: .3rem; font-weight: 600; letter-spacing: .05em; }
+
+    /* ============================================================
+       GRADES / DISCIPLINES
+    ============================================================ */
+    #grades { background: var(--black); }
+
+    .grades-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .grades-img {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .grades-img img {
+      width: 100%;
+      object-fit: cover;
+      border-radius: var(--radius);
+      transition: transform .6s ease;
+    }
+    .grades-img:hover img { transform: scale(1.03); }
+    .grades-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      border: 1px solid rgba(196,18,48,.3);
+      pointer-events: none;
+    }
+
+    .discipline-list {
+      list-style: none;
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: .9rem;
+    }
+    .discipline-list li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .9rem 1.2rem;
+      background: var(--anthracite2);
+      border-radius: 8px;
+      border-left: 3px solid var(--crimson);
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .discipline-list li:hover {
+      background: var(--anthracite3);
+      transform: translateX(6px);
+    }
+    .discipline-list li .icon {
+      font-size: 1.4rem;
+      width: 32px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .discipline-list li .belt {
+      margin-left: auto;
+      font-size: .7rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      letter-spacing: .1em;
+    }
+
+    /* ============================================================
+       AGES
+    ============================================================ */
+    #ages { background: var(--anthracite); }
+
+    .ages-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .ages-img-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .ages-img-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .ages-img-card:hover img { transform: scale(1.06); }
+    .ages-img-card .badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: rgba(196,18,48,.9);
+      backdrop-filter: blur(6px);
+      padding: .35rem .9rem;
+      border-radius: 2rem;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .ages-copy {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .age-card {
+      background: var(--anthracite2);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      border: 1px solid rgba(255,255,255,.06);
+      transition: transform var(--transition);
+    }
+    .age-card:hover { transform: translateY(-5px); }
+    .age-card .range {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: var(--teal-light);
+      line-height: 1;
+    }
+    .age-card p { font-size: .85rem; color: var(--metal); margin-top: .4rem; }
+
+    /* ============================================================
+       FACILITIES
+    ============================================================ */
+    #facilities { background: var(--black); }
+
+    .facilities-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .facilities-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .8rem;
+    }
+    .fac-img {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 1;
+    }
+    .fac-img:first-child {
+      grid-column: 1 / 3;
+      aspect-ratio: 16/9;
+    }
+    .fac-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .fac-img:hover img { transform: scale(1.05); }
+
+    .facilities-features {
+      list-style: none;
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: .8rem;
+    }
+    .facilities-features li {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      font-size: .9rem;
+      color: var(--metal);
+    }
+    .facilities-features li::before {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--sage-light);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       CORPORATE / INSTITUTIONAL
+    ============================================================ */
+    #corporate {
+      position: relative;
+      overflow: hidden;
+      background: var(--anthracite);
+    }
+    .corporate-bg-img {
+      position: absolute;
+      inset: 0;
+      background: url('imgsD/12.webp') center/cover no-repeat;
+      opacity: .18;
+    }
+    .corporate-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .corporate-img {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(201,146,42,.25);
+    }
+    .corporate-img img { width: 100%; object-fit: cover; }
+
+    .states {
+      display: flex;
+      gap: .7rem;
+      flex-wrap: wrap;
+      margin-top: 1.2rem;
+    }
+    .state-chip {
+      padding: .4rem 1rem;
+      border-radius: 2rem;
+      border: 1px solid rgba(201,146,42,.5);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(201,146,42,.08);
+    }
+
+    .service-cards {
+      display: flex;
+      flex-direction: column;
+      gap: .9rem;
+      margin-top: 1.5rem;
+    }
+    .service-card {
+      background: rgba(30,30,30,.7);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: .88rem;
+      transition: background var(--transition);
+    }
+    .service-card:hover { background: rgba(50,50,50,.8); }
+    .service-card .icon { font-size: 1.4rem; flex-shrink: 0; }
+
+    /* ============================================================
+       TRAINER
+    ============================================================ */
+    #trainer { background: var(--black); }
+
+    .trainer-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .trainer-photo {
+      position: relative;
+    }
+    .trainer-photo img {
+      width: 100%;
+      border-radius: var(--radius);
+      object-fit: cover;
+      aspect-ratio: 3/4;
+      filter: grayscale(20%) contrast(1.05);
+    }
+    .trainer-photo::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: calc(var(--radius) + 3px);
+      background: linear-gradient(135deg, var(--crimson), transparent 60%, var(--gold) 100%);
+      z-index: -1;
+    }
+    .trainer-photo .alias-badge {
+      position: absolute;
+      bottom: 1.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(10,10,10,.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(201,146,42,.4);
+      padding: .5rem 1.5rem;
+      border-radius: 2rem;
+      white-space: nowrap;
+    }
+    .trainer-photo .alias-badge .alias {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--gold-light);
+      letter-spacing: .1em;
+    }
+    .trainer-photo .alias-badge .real-name {
+      font-size: .72rem;
+      color: var(--metal);
+      text-align: center;
+      letter-spacing: .08em;
+    }
+
+    .trainer-bio { }
+    .trainer-bio h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: .2em;
+      color: var(--crimson);
+      margin-top: 1.8rem;
+      margin-bottom: .6rem;
+      text-transform: uppercase;
+    }
+    .trainer-bio p { font-size: .9rem; color: var(--metal); }
+
+    .achievements {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .8rem;
+      margin-top: 1.5rem;
+    }
+    .ach-item {
+      background: var(--anthracite2);
+      border-radius: 8px;
+      padding: .9rem 1rem;
+      border-left: 3px solid var(--gold);
+      font-size: .82rem;
+      color: var(--metal);
+      transition: transform var(--transition);
+    }
+    .ach-item:hover { transform: translateX(4px); }
+    .ach-item strong { display: block; color: var(--white); font-size: .85rem; margin-bottom: .2rem; }
+
+    /* ============================================================
+       CTA BANNER
+    ============================================================ */
+    #cta {
+      background: linear-gradient(135deg, var(--crimson-dark) 0%, var(--anthracite2) 100%);
+      padding: 5rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #cta::before {
+      content: 'BW';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30vw;
+      color: rgba(255,255,255,.03);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+      user-select: none;
+    }
+    #cta .cta-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: .06em;
+      margin-bottom: .5rem;
+    }
+    #cta p {
+      color: rgba(255,255,255,.7);
+      margin-bottom: 2rem;
+      font-size: .95rem;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding: 3rem 0 1.5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-brand img {
+      width: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--crimson);
+      margin-bottom: .8rem;
+    }
+    .footer-brand .brand-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: .08em;
+    }
+    .footer-brand p {
+      font-size: .82rem;
+      color: var(--metal-dark);
+      margin-top: .5rem;
+      max-width: 260px;
+    }
+    .footer-col h4 {
+      font-size: .78rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+    .footer-col ul li a {
+      font-size: .85rem;
+      color: var(--metal-dark);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--crimson); }
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .78rem;
+      color: var(--metal-dark);
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .grades-grid, .facilities-layout, .trainer-layout { grid-template-columns: 1fr; }
+      .corporate-content { grid-template-columns: 1fr; }
+      .grades-img { order: -1; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .mosaic {
+        grid-template-columns: 1fr;
+      }
+      .mosaic-item:first-child { grid-column: auto; grid-row: auto; }
+      .mosaic-item img { min-height: 200px; }
+
+      .ages-grid { grid-template-columns: 1fr; }
+
+      .facilities-images { grid-template-columns: 1fr; }
+      .fac-img:first-child { grid-column: auto; aspect-ratio: 16/9; }
+
+      .achievements { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      section { padding: 4rem 0; }
+      .hero-title { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       FLOATING WHATSAPP
+  ============================================================ -->
+  <a class="wa-float"
+     href="https://wa.me/14376613950?text=Quiero%20solicitar%20informes%20de%20la%20academia%20Black%20Warrios"
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- ============================================================
+       NAV
+  ============================================================ -->
+  <nav id="nav" role="navigation" aria-label="Navegación principal">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Black Warriors inicio">
+        <img src="imgsD/1.webp" alt="Logo Black Warriors" width="52" height="52" />
+        <div class="nav-brand">
+          Black Warriors
+          <span>Artes Marciales Mixtas</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#students">Alumnos</a></li>
+        <li><a href="#grades">Disciplinas</a></li>
+        <li><a href="#ages">Edades</a></li>
+        <li><a href="#facilities">Instalaciones</a></li>
+        <li><a href="#corporate">Institucional</a></li>
+        <li><a href="#trainer">Entrenador</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menú de navegación">
+    <button class="close-btn" id="closeMenuBtn" aria-label="Cerrar menú">&times;</button>
+    <a href="#students"    onclick="closeMenu()">Alumnos</a>
+    <a href="#grades"      onclick="closeMenu()">Disciplinas</a>
+    <a href="#ages"        onclick="closeMenu()">Edades</a>
+    <a href="#facilities"  onclick="closeMenu()">Instalaciones</a>
+    <a href="#corporate"   onclick="closeMenu()">Institucional</a>
+    <a href="#trainer"     onclick="closeMenu()">Entrenador</a>
+    <a href="https://wa.me/14376613950?text=Quiero%20solicitar%20informes%20de%20la%20academia%20Black%20Warrios"
+       target="_blank" rel="noopener noreferrer" onclick="closeMenu()" style="color:#25d366">Contacto</a>
+  </div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero" aria-label="Bienvenida">
+    <div class="hero-bg" role="img" aria-label="Imagen de fondo Black Warriors"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <h1 class="hero-title reveal" style="transition-delay:.1s">
+        Black
+        <em>Warriors</em>
+      </h1>
+      <p class="hero-subtitle reveal" style="transition-delay:.2s">
+        Forjamos campeones desde cero. Entrenamiento de élite en artes marciales mixtas para todas las edades, todos los niveles.
+      </p>
+      <div class="hero-actions reveal" style="transition-delay:.3s">
+        <a class="btn btn-whatsapp"
+           href="https://wa.me/14376613950?text=Quiero%20solicitar%20informes%20de%20la%20academia%20Black%20Warrios"
+           target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Solicitar Informes
+        </a>
+        <a class="btn btn-outline" href="#students">Conocer más</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DISCIPLINES TICKER
+  ============================================================ -->
+  <div id="disciplines" aria-hidden="true">
+    <div class="disc-track">
+      <span class="disc-item">Boxeo</span>
+      <span class="disc-item">Jiu Jitsu</span>
+      <span class="disc-item">Muay Thai</span>
+      <span class="disc-item">Tae Kwon Do</span>
+      <span class="disc-item">Kick Boxing</span>
+      <span class="disc-item">MMA</span>
+      <span class="disc-item">Defensa Personal</span>
+      <!-- duplicate for seamless loop -->
+      <span class="disc-item">Boxeo</span>
+      <span class="disc-item">Jiu Jitsu</span>
+      <span class="disc-item">Muay Thai</span>
+      <span class="disc-item">Tae Kwon Do</span>
+      <span class="disc-item">Kick Boxing</span>
+      <span class="disc-item">MMA</span>
+      <span class="disc-item">Defensa Personal</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STUDENTS
+  ============================================================ -->
+  <section id="students" aria-labelledby="students-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">Nuestros Alumnos</span>
+        <h2 class="section-label" id="students-title">
+          Preparación <span class="accent">de élite</span>
+        </h2>
+        <div class="divider"></div>
+        <p>Cada alumno recibe un programa personalizado que desarrolla técnica, disciplina mental y condición física de alto rendimiento.</p>
+      </div>
+
+      <div class="mosaic stagger">
+        <div class="mosaic-item reveal from-left">
+          <img src="imgsD/3.webp" alt="Alumnos entrenando en Black Warriors" loading="lazy" />
+          <div class="overlay"><span>Técnica y Disciplina</span></div>
+        </div>
+        <div class="mosaic-item reveal">
+          <img src="imgsD/4.webp" alt="Alumno en entrenamiento" loading="lazy" />
+          <div class="overlay"><span>Alto Rendimiento</span></div>
+        </div>
+        <div class="mosaic-item reveal from-right" style="grid-column:1/3; margin-top:0">
+          <img src="imgsD/5.webp" alt="Sesión de entrenamiento grupal" loading="lazy" style="min-height:280px" />
+          <div class="overlay"><span>Formación Integral</span></div>
+        </div>
+      </div>
+
+      <div class="students-copy stagger" style="margin-top:3rem">
+        <div class="stat-card reveal">
+          <div class="number">100%</div>
+          <div class="label">Metodología personalizada</div>
+        </div>
+        <div class="stat-card reveal" style="transition-delay:.1s">
+          <div class="number">5+</div>
+          <div class="label">Disciplinas impartidas</div>
+        </div>
+        <div class="stat-card reveal" style="transition-delay:.2s">
+          <div class="number">15+</div>
+          <div class="label">Años de experiencia</div>
+        </div>
+        <div class="stat-card reveal" style="transition-delay:.3s">
+          <div class="number">Nac.</div>
+          <div class="label">Presencia a nivel nacional</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GRADES & DISCIPLINES
+  ============================================================ -->
+  <section id="grades" aria-labelledby="grades-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag gold">Grados &amp; Disciplinas</span>
+        <h2 class="section-label" id="grades-title">
+          Certificación <span class="accent-gold">Oficial</span>
+        </h2>
+        <div class="divider"></div>
+        <p>Preparamos a nuestros alumnos para obtener grados reconocidos en cada disciplina, siguiendo reglamentos nacionales e internacionales.</p>
+      </div>
+
+      <div class="grades-grid">
+        <div class="grades-img reveal from-left">
+          <img src="imgsD/6.webp" alt="Ceremonia de grados en Black Warriors" loading="lazy" />
+        </div>
+
+        <div class="reveal from-right" style="transition-delay:.1s">
+          <span class="tag">Tu progreso, tu medalla</span>
+          <h3 class="section-label" style="font-size:1.8rem; margin-bottom:.5rem">
+            Cinco artes.<br/>Un camino.
+          </h3>
+          <p style="color:var(--metal); font-size:.9rem; margin-bottom:1rem">
+            Sistema de graduación estructurado que reconoce el avance real de cada atleta, con exámenes rigurosos y certificación formal.
+          </p>
+          <ul class="discipline-list">
+            <li>
+              <span class="icon">🥊</span> Boxeo
+              <span class="belt">Cinturón por categoría</span>
+            </li>
+            <li>
+              <span class="icon">🤼</span> Jiu Jitsu
+              <span class="belt">Sistema de fajas</span>
+            </li>
+            <li>
+              <span class="icon">🦵</span> Muay Thai
+              <span class="belt">Prajied por rango</span>
+            </li>
+            <li>
+              <span class="icon">🥋</span> Tae Kwon Do
+              <span class="belt">Dan &amp; Geup</span>
+            </li>
+            <li>
+              <span class="icon">⚡</span> Kick Boxing
+              <span class="belt">Cinturón por división</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       AGES
+  ============================================================ -->
+  <section id="ages" aria-labelledby="ages-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag teal">Para Todas las Edades</span>
+        <h2 class="section-label" id="ages-title">
+          Desde los <span class="accent-teal">6 años</span>
+        </h2>
+        <div class="divider"></div>
+        <p>No importa la edad ni el nivel. En Black Warriors encontrarás un programa adaptado que respeta tu ritmo y maximiza tu potencial.</p>
+      </div>
+
+      <div class="ages-grid">
+        <div class="ages-img-card reveal from-left">
+          <img src="imgsD/7.webp" alt="Niños entrenando artes marciales" loading="lazy" />
+          <div class="badge">Niños · Desde 6 años</div>
+        </div>
+        <div class="ages-img-card reveal from-right" style="transition-delay:.1s">
+          <img src="imgsD/8.webp" alt="Alumnas adultas entrenando" loading="lazy" />
+          <div class="badge">Adultos · Sin límite de edad</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FACILITIES
+  ============================================================ -->
+  <section id="facilities" aria-labelledby="facilities-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag sage">Instalaciones</span>
+        <h2 class="section-label" id="facilities-title">
+          Espacio <span class="accent">de alto nivel</span>
+        </h2>
+        <div class="divider"></div>
+        <p>Contamos con instalaciones modernas, equipadas y siempre impecables para que puedas enfocarte en lo que importa: entrenar.</p>
+      </div>
+
+      <div class="facilities-layout">
+        <div class="facilities-images">
+          <div class="fac-img reveal from-left">
+            <img src="imgsD/9.webp" alt="Área de entrenamiento Black Warriors" loading="lazy" />
+          </div>
+          <div class="fac-img reveal" style="transition-delay:.15s">
+            <img src="imgsD/10.webp" alt="Instalaciones Black Warriors" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="reveal from-right" style="transition-delay:.1s">
+          <span class="tag">Tu zona de combate</span>
+          <h3 class="section-label" style="font-size:1.7rem; margin-bottom:.8rem">
+            Limpio, seguro<br/>y equipado.
+          </h3>
+          <p style="color:var(--metal); font-size:.9rem">
+            Cada rincón de nuestra academia está diseñado para potenciar tu entrenamiento con seguridad y comodidad.
+          </p>
+          <ul class="facilities-features">
+            <li>Área de tatami y mat certificada</li>
+            <li>Ring de box y kick boxing profesional</li>
+            <li>Zona de cardio y acondicionamiento</li>
+            <li>Vestidores limpios y seguros</li>
+            <li>Equipo de protección disponible</li>
+            <li>Ventilación e iluminación óptimas</li>
+            <li>Protocolos de higiene permanentes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CORPORATE / INSTITUTIONAL
+  ============================================================ -->
+  <section id="corporate" aria-labelledby="corporate-title">
+    <div class="corporate-bg-img" role="img" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-header" style="position:relative;z-index:2">
+        <span class="tag gold">Institucional</span>
+        <h2 class="section-label" id="corporate-title">
+          Defensa Personal <span class="accent-gold">Corporativa</span>
+        </h2>
+        <div class="divider"></div>
+        <p>Programas especializados para instituciones de seguridad pública con capacitación profesional, certificable y de alto impacto.</p>
+      </div>
+
+      <div class="corporate-content">
+        <div class="corporate-img reveal from-left">
+          <img src="imgsD/12.webp" alt="Capacitación a instituciones de seguridad pública" loading="lazy" />
+        </div>
+
+        <div class="reveal from-right" style="transition-delay:.1s; position:relative; z-index:2">
+          <span class="tag gold">Presencia Nacional</span>
+          <h3 class="section-label" style="font-size:1.7rem; margin:.5rem 0">
+            Formamos a<br/>quienes nos protegen.
+          </h3>
+          <p style="color:var(--metal); font-size:.9rem; margin-bottom:1rem">
+            Contamos con paquetes de capacitación en defensa personal y tácticas de control para corporaciones policiales, guardias de seguridad privada y fuerzas de reacción, con cobertura principal en:
+          </p>
+          <div class="states">
+            <span class="state-chip">Veracruz</span>
+            <span class="state-chip">Puebla</span>
+            <span class="state-chip">Nivel Nacional</span>
+          </div>
+
+          <div class="service-cards">
+            <div class="service-card">
+              <span class="icon">🛡️</span>
+              <div>
+                <strong style="font-size:.88rem; color:var(--white); display:block">Defensa Personal Táctica</strong>
+                <span style="font-size:.8rem; color:var(--metal)">Técnicas aplicadas en situaciones reales de servicio</span>
+              </div>
+            </div>
+            <div class="service-card">
+              <span class="icon">📋</span>
+              <div>
+                <strong style="font-size:.88rem; color:var(--white); display:block">Cursos Certificables</strong>
+                <span style="font-size:.8rem; color:var(--metal)">Con constancias y documentación oficial</span>
+              </div>
+            </div>
+            <div class="service-card">
+              <span class="icon">🏛️</span>
+              <div>
+                <strong style="font-size:.88rem; color:var(--white); display:block">Capacitación In Situ</strong>
+                <span style="font-size:.8rem; color:var(--metal)">Nos trasladamos a las instalaciones de la institución</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TRAINER
+  ============================================================ -->
+  <section id="trainer" aria-labelledby="trainer-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">El Entrenador</span>
+        <h2 class="section-label" id="trainer-title">
+          Juan Carlos <span class="accent">"Dustin"</span>
+        </h2>
+        <div class="divider"></div>
+        <p>Más de 15 años de trayectoria forjada en el tatami, el ring y la competencia nacional e internacional.</p>
+      </div>
+
+      <div class="trainer-layout">
+        <div class="trainer-photo reveal from-left">
+          <img src="imgsD/3.webp" alt="Entrenador Juan Carlos Dustin" loading="lazy" />
+          <div class="alias-badge">
+            <div class="alias">"Dustin"</div>
+            <div class="real-name">Juan Carlos · Head Coach</div>
+          </div>
+        </div>
+
+        <div class="trainer-bio reveal from-right" style="transition-delay:.15s">
+          <span class="tag">Trayectoria</span>
+
+          <h3>Origen &amp; Vocación</h3>
+          <p>
+            Juan Carlos inició su camino en las artes marciales a los 8 años de edad, motivado por la disciplina del Tae Kwon Do. Con el tiempo amplió su formación hacia el Boxeo, el Muay Thai, el Jiu Jitsu y el Kick Boxing, convirtiéndose en uno de los pocos practicantes mexicanos con certificación activa en las cinco disciplinas.
+          </p>
+
+          <h3>Competencia Nacional</h3>
+          <p>
+            Ha representado a su estado en múltiples torneos nacionales de Boxeo Olímpico, Kick Boxing y Muay Thai, acumulando medallas en campeonatos avalados por federaciones nacionales. Su paso por el circuito nacional le otorgó una visión técnica y táctica que hoy transmite a sus alumnos.
+          </p>
+
+          <h3>Formación Internacional</h3>
+          <p>
+            Dustin ha tomado seminarios y certificaciones con exponentes de talla mundial en Brasil (Jiu Jitsu), Tailandia (Muay Thai) y Estados Unidos (Boxeo y MMA). Su filosofía combina rigor técnico, mentalidad competitiva y una profunda ética marcial.
+          </p>
+
+          <h3>Como Instructor</h3>
+          <p>
+            Fundó Black Warriors con la misión de llevar entrenamiento de élite a comunidades que carecen de acceso a academias de alto nivel. Ha capacitado a alumnos que hoy compiten a nivel estatal, nacional e internacional, y ha formado elementos de seguridad pública en los estados de Veracruz y Puebla.
+          </p>
+
+          <div class="achievements">
+            <div class="ach-item">
+              <strong>Boxeo</strong>
+              Múltiples medallas en torneos de circuito nacional
+            </div>
+            <div class="ach-item">
+              <strong>Jiu Jitsu</strong>
+              Faja avanzada — formación en Brasil
+            </div>
+            <div class="ach-item">
+              <strong>Muay Thai</strong>
+              Certificado Kru — entrenamiento en Tailandia
+            </div>
+            <div class="ach-item">
+              <strong>Tae Kwon Do</strong>
+              Cinturón negro — Federación Nacional
+            </div>
+            <div class="ach-item">
+              <strong>Kick Boxing</strong>
+              Instructor certificado a nivel internacional
+            </div>
+            <div class="ach-item">
+              <strong>Seguridad Pública</strong>
+              Instructor homologado en defensa táctica
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA
+  ============================================================ -->
+  <section id="cta" aria-label="Llamada a acción">
+    <div class="container reveal scale-in">
+      <p class="hero-eyebrow" style="color:var(--gold-light); margin-bottom:.5rem; font-size:.75rem; letter-spacing:.3em">¿Listo para comenzar?</p>
+      <h2 class="cta-title">Tu primer paso<br/>empieza hoy.</h2>
+      <p>Escríbenos por WhatsApp y te damos toda la información sin compromiso.</p>
+      <a class="btn btn-whatsapp"
+         href="https://wa.me/14376613950?text=Quiero%20solicitar%20informes%20de%20la%20academia%20Black%20Warrios"
+         target="_blank" rel="noopener noreferrer"
+         style="margin: 0 auto; display:inline-flex">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px;fill:currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Solicitar Informes
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="imgsD/1.webp" alt="Logo Black Warriors" width="56" height="56" />
+          <div class="brand-name">Black Warriors</div>
+          <span style="font-size:.65rem; letter-spacing:.18em; color:var(--gold-light); text-transform:uppercase; font-weight:700">Artes Marciales Mixtas</span>
+          <p>Formando campeones con disciplina, técnica y carácter. Veracruz · Puebla · México.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#students">Nuestros Alumnos</a></li>
+            <li><a href="#grades">Grados &amp; Disciplinas</a></li>
+            <li><a href="#ages">Todas las Edades</a></li>
+            <li><a href="#facilities">Instalaciones</a></li>
+            <li><a href="#corporate">Institucional</a></li>
+            <li><a href="#trainer">El Entrenador</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Disciplinas</h4>
+          <ul>
+            <li><a href="#grades">Boxeo</a></li>
+            <li><a href="#grades">Jiu Jitsu</a></li>
+            <li><a href="#grades">Muay Thai</a></li>
+            <li><a href="#grades">Tae Kwon Do</a></li>
+            <li><a href="#grades">Kick Boxing</a></li>
+            <li><a href="#corporate">Defensa Personal</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Black Warriors – Artes Marciales Mixtas. Todos los derechos reservados.</span>
+        <a class="btn btn-whatsapp"
+           href="https://wa.me/14376613950?text=Quiero%20solicitar%20informes%20de%20la%20academia%20Black%20Warrios"
+           target="_blank" rel="noopener noreferrer"
+           style="padding:.55rem 1.1rem; font-size:.75rem">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:16px;height:16px;fill:currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Solicitar Informes
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* --- Navbar scroll behaviour --- */
+    const nav = document.getElementById('nav');
+    const onScroll = () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* --- Mobile menu --- */
+    const hamburger  = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeBtn   = document.getElementById('closeMenuBtn');
+
+    function openMenu() {
+      mobileMenu.classList.add('open');
+      hamburger.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    closeBtn.addEventListener('click', closeMenu);
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target === mobileMenu) closeMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    /* --- Scroll-reveal via IntersectionObserver --- */
+    const revealEls = document.querySelectorAll('.reveal, .stagger');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    /* trigger hero reveals immediately */
+    document.querySelectorAll('#hero .reveal').forEach(el => {
+      el.classList.add('visible');
+    });
+  </script>
+</body>
+</html>
