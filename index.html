@@ -799,60 +799,35 @@
       gap: 3.5rem;
       align-items: start;
     }
-    /* trainer photo gallery */
-    .trainer-gallery {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto auto;
-      gap: .7rem;
-      position: relative;
+    /* trainer photo column */
+    .trainer-photo-col {
+      display: flex;
+      flex-direction: column;
+      gap: .8rem;
     }
-    .trainer-gallery::before {
+    .trainer-photo-main {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .trainer-photo-main::before {
       content: '';
       position: absolute;
-      inset: -4px;
-      border-radius: calc(var(--radius) + 4px);
+      inset: -3px;
+      border-radius: calc(var(--radius) + 3px);
       background: linear-gradient(135deg, var(--crimson), transparent 55%, var(--gold));
-      z-index: 0;
+      z-index: -1;
     }
-    .trainer-gallery-inner {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: .7rem;
-      background: var(--black);
-      border-radius: var(--radius);
-      padding: .7rem;
-    }
-    .tg-main {
-      grid-column: 1 / 3;
-      border-radius: calc(var(--radius) - 2px);
-      overflow: hidden;
-      position: relative;
-    }
-    .tg-main img {
+    .trainer-photo-main img {
       width: 100%;
-      aspect-ratio: 16/9;
+      aspect-ratio: 3/4;
       object-fit: cover;
+      border-radius: var(--radius);
+      filter: grayscale(15%) contrast(1.05);
       display: block;
       transition: transform .6s ease;
-      filter: grayscale(15%) contrast(1.05);
     }
-    .tg-main:hover img { transform: scale(1.04); }
-    .tg-thumb {
-      border-radius: calc(var(--radius) - 2px);
-      overflow: hidden;
-      aspect-ratio: 1;
-    }
-    .tg-thumb img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform .6s ease;
-      filter: grayscale(15%) contrast(1.05);
-    }
-    .tg-thumb:hover img { transform: scale(1.06); }
+    .trainer-photo-main:hover img { transform: scale(1.03); }
     .alias-badge {
       position: absolute;
       bottom: 1rem; left: 50%;
@@ -880,6 +855,39 @@
       letter-spacing: .08em;
       display: block;
     }
+    .trainer-photo-thumb {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 16/9;
+    }
+    .trainer-photo-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: grayscale(15%) contrast(1.05);
+      display: block;
+      transition: transform .6s ease;
+    }
+    .trainer-photo-thumb:hover img { transform: scale(1.04); }
+    /* bottom image strip */
+    .trainer-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .8rem;
+      margin-top: 2rem;
+    }
+    .trainer-strip-img {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 16/9;
+    }
+    .trainer-strip-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: grayscale(15%) contrast(1.05);
+      display: block;
+      transition: transform .6s ease;
+    }
+    .trainer-strip-img:hover img { transform: scale(1.04); }
 
     .trainer-bio { }
     .trainer-bio h3 {
@@ -1029,9 +1037,7 @@
 
       .achievements { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
-      .trainer-gallery-inner { grid-template-columns: 1fr; }
-      .tg-main, .tg-thumb { grid-column: auto !important; }
-      .tg-thumb:last-child { aspect-ratio: 16/9; }
+      .trainer-strip { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 480px) {
@@ -1400,27 +1406,21 @@
       </div>
 
       <div class="trainer-layout">
-        <div class="trainer-gallery reveal from-left">
-          <div class="trainer-gallery-inner">
-            <div class="tg-main">
-              <img src="imgsD/13.webp" alt="Entrenador Juan Carlos Dustin – Black Warriors" loading="lazy" />
-              <div class="alias-badge">
-                <span class="alias">"Dustin"</span>
-                <span class="real-name">Juan Carlos · Head Coach</span>
-              </div>
+        <!-- columna izquierda: foto principal + miniatura -->
+        <div class="trainer-photo-col reveal from-left">
+          <div class="trainer-photo-main">
+            <img src="imgsD/13.webp" alt="Entrenador Juan Carlos Dustin – Black Warriors" loading="lazy" />
+            <div class="alias-badge">
+              <span class="alias">"Dustin"</span>
+              <span class="real-name">Juan Carlos · Head Coach</span>
             </div>
-            <div class="tg-thumb">
-              <img src="imgsD/14.webp" alt="Juan Carlos Dustin en competencia" loading="lazy" />
-            </div>
-            <div class="tg-thumb">
-              <img src="imgsD/15.webp" alt="Juan Carlos Dustin entrenando" loading="lazy" />
-            </div>
-            <div class="tg-thumb" style="grid-column:1/3; aspect-ratio:16/9">
-              <img src="imgsD/16.webp" alt="Juan Carlos Dustin con alumnos" loading="lazy" />
-            </div>
+          </div>
+          <div class="trainer-photo-thumb">
+            <img src="imgsD/14.webp" alt="Juan Carlos Dustin en competencia" loading="lazy" />
           </div>
         </div>
 
+        <!-- columna derecha: bio completa -->
         <div class="trainer-bio reveal from-right" style="transition-delay:.15s">
           <span class="tag">Trayectoria</span>
 
@@ -1470,6 +1470,16 @@
               Instructor homologado en defensa táctica
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- franja inferior: imágenes 15 y 16 -->
+      <div class="trainer-strip">
+        <div class="trainer-strip-img reveal from-left" style="transition-delay:.1s">
+          <img src="imgsD/15.webp" alt="Juan Carlos Dustin entrenando alumnos" loading="lazy" />
+        </div>
+        <div class="trainer-strip-img reveal from-right" style="transition-delay:.2s">
+          <img src="imgsD/16.webp" alt="Juan Carlos Dustin con grupo de alumnos" loading="lazy" />
         </div>
       </div>
     </div>
